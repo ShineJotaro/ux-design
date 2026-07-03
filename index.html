@@ -59,7 +59,7 @@
         overflow-y: auto;
         overflow-x: hidden;
         background-color: #f8f9fc;
-        padding-bottom: 80px; /* Space for bottom nav */
+        padding-bottom: 80px; 
     }
     .screen.active {
         display: block;
@@ -111,6 +111,11 @@
         box-shadow: 0 4px 15px rgba(227, 0, 15, 0.3);
     }
     .btn-primary:active { transform: scale(0.98); }
+    .btn-outline {
+        background-color: transparent;
+        color: #E3000F;
+        border: 2px solid #E3000F;
+    }
     
     .input-group {
         margin-bottom: 20px;
@@ -122,7 +127,7 @@
         margin-bottom: 8px;
         font-weight: 500;
     }
-    .input-group input, .input-group textarea {
+    .input-group input, .input-group textarea, .input-group select {
         width: 100%;
         padding: 15px;
         border-radius: 12px;
@@ -132,13 +137,20 @@
         outline: none;
         transition: border 0.3s;
     }
-    .input-group input:focus, .input-group textarea:focus {
+    .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
         border-color: #E3000F;
+    }
+    .form-row {
+        display: flex;
+        gap: 15px;
+    }
+    .form-row .input-group {
+        flex: 1;
     }
 
     /* Bottom Navigation */
     .bottom-nav {
-        position: absolute;
+        position: fixed;
         bottom: 0;
         left: 0;
         width: 100%;
@@ -161,24 +173,37 @@
     .nav-item.active { color: #E3000F; }
     .nav-item i { font-size: 1.4rem; }
 
-    /* --- Screen Specifics --- */
+    /* Floating Action Button */
+    .fab {
+        position: fixed;
+        bottom: 95px;
+        right: 20px;
+        width: 56px;
+        height: 56px;
+        background-color: #E3000F;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 15px rgba(227, 0, 15, 0.4);
+        cursor: pointer;
+        z-index: 40;
+        transition: transform 0.2s;
+    }
+    .fab:active { transform: scale(0.90); }
 
-    /* Login Screen */
-    #screen-login { background: white; padding: 40px 20px; display: flex; flex-direction: column; justify-content: center; }
-    .login-logo { text-align: center; margin-bottom: 40px; }
+    /* Login & User Registration Screen */
+    .auth-screen { background: white; padding: 40px 20px; display: flex; flex-direction: column; justify-content: center; min-height: 100%; }
+    .login-logo { text-align: center; margin-bottom: 30px; margin-top: 40px; }
     .login-logo h1 { font-size: 1.8rem; color: #333; margin-top: 10px; }
     .login-logo span { color: #E3000F; }
+    .auth-switch { text-align: center; margin-top: 20px; font-size: 0.85rem; color: #666; cursor: pointer; }
+    .auth-switch span { color: #E3000F; font-weight: 600; }
 
     /* Home Screen */
-    .search-bar {
-        margin: 20px;
-        background: white;
-        border-radius: 12px;
-        padding: 12px 15px;
-        display: flex;
-        align-items: center;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    }
+    .search-bar { margin: 20px; background: white; border-radius: 12px; padding: 12px 15px; display: flex; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
     .search-bar i { color: #888; margin-right: 10px; }
     .search-bar input { border: none; outline: none; width: 100%; font-size: 0.95rem; }
     
@@ -189,14 +214,7 @@
     .category-pill { padding: 8px 16px; background: white; border-radius: 20px; font-size: 0.85rem; white-space: nowrap; border: 1px solid #ddd; }
     .category-pill.active { background: #E3000F; color: white; border-color: #E3000F; }
 
-    .event-card {
-        background: white;
-        margin: 0 20px 15px;
-        border-radius: 16px;
-        overflow: hidden;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-        cursor: pointer;
-    }
+    .event-card { background: white; margin: 0 20px 15px; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.04); cursor: pointer; }
     .event-card img { width: 100%; height: 140px; object-fit: cover; }
     .event-info { padding: 15px; }
     .event-info h3 { font-size: 1rem; margin-bottom: 5px; color: #333; }
@@ -212,10 +230,12 @@
     .description { margin-top: 20px; font-size: 0.9rem; color: #666; line-height: 1.6; }
     .fixed-bottom-btn { position: fixed; bottom: 0; left: 0; width: 100%; padding: 20px; background: white; border-top: 1px solid #eee; z-index: 20;}
 
-    /* QR Screen */
+    /* QR Container */
     .qr-container { display: flex; flex-direction: column; align-items: center; padding: 40px 20px; text-align: center; }
-    .qr-box { width: 250px; height: 250px; border: 3px dashed #E3000F; border-radius: 20px; display: flex; justify-content: center; align-items: center; margin: 30px 0; background: white;}
-    .qr-box i { font-size: 5rem; color: #333; }
+    .qr-box { width: 220px; height: 220px; display: flex; justify-content: center; align-items: center; margin: 20px 0; background: white; padding: 15px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .qr-box img { width: 100%; height: 100%; }
+    .qr-scan-box { border: 3px dashed #E3000F; border-radius: 20px; padding: 0; box-shadow: none; background: transparent; }
+    .qr-scan-box i { font-size: 5rem; color: #333; }
 
     /* Notifications Screen */
     .notification-item { background: white; margin: 15px 20px; padding: 15px; border-radius: 12px; display: flex; gap: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
@@ -239,8 +259,8 @@
 <div class="phone-frame">
     <div class="notch"></div>
 
-    <div class="screen active" id="screen-login">
-        <div class="login-logo" style="margin-top: 80px;">
+    <div class="screen active auth-screen" id="screen-login">
+        <div class="login-logo">
             <i class="fa-solid fa-graduation-cap" style="font-size: 4rem; color: #E3000F;"></i>
             <h1>Smart<span>Event</span></h1>
             <p style="color: #666; font-size: 0.9rem; margin-top: 5px;">INTI International University</p>
@@ -253,9 +273,38 @@
             <label>Password</label>
             <input type="password" placeholder="••••••••">
         </div>
-        <button class="btn btn-primary" style="margin-top: 20px;" onclick="navTo('screen-home')">Login</button>
-        <p style="text-align: center; margin-top: 20px; font-size: 0.85rem; color: #666;">
-            Don't have an account yet? <span style="color: #E3000F; font-weight: 600;">Register</span>
+        <button class="btn btn-primary" style="margin-top: 10px;" onclick="navTo('screen-home')">Login</button>
+        <p class="auth-switch" onclick="navTo('screen-user-register')">
+            Don't have an account yet? <span>Register Here</span>
+        </p>
+    </div>
+
+    <div class="screen auth-screen" id="screen-user-register">
+        <div class="login-logo" style="margin-top: 10px; margin-bottom: 20px;">
+            <h1 style="font-size: 1.5rem;">Create Account</h1>
+            <p style="color: #666; font-size: 0.9rem; margin-top: 5px;">Join the campus community</p>
+        </div>
+        
+        <div class="input-group" style="margin-bottom: 12px;">
+            <label>Full Name</label>
+            <input type="text" placeholder="e.g. Alex Johnson">
+        </div>
+        <div class="input-group" style="margin-bottom: 12px;">
+            <label>Student ID</label>
+            <input type="text" placeholder="e.g. I20012345">
+        </div>
+        <div class="input-group" style="margin-bottom: 12px;">
+            <label>Email Address</label>
+            <input type="email" placeholder="student@inti.edu.my">
+        </div>
+        <div class="input-group" style="margin-bottom: 12px;">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••">
+        </div>
+        
+        <button class="btn btn-primary" style="margin-top: 15px;" onclick="navTo('screen-login')">Sign Up</button>
+        <p class="auth-switch" onclick="navTo('screen-login')">
+            Already have an account? <span>Login Here</span>
         </p>
     </div>
 
@@ -309,11 +358,100 @@
             </div>
         </div>
         
+        <div class="fab" onclick="navTo('screen-create-event')">
+            <i class="fa-solid fa-plus"></i>
+        </div>
+
         <div class="bottom-nav">
             <div class="nav-item active" onclick="navTo('screen-home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
-            <div class="nav-item" onclick="navTo('screen-home')"><i class="fa-solid fa-compass"></i><span>Discover</span></div>
-            <div class="nav-item" onclick="navTo('screen-qr')"><i class="fa-solid fa-qrcode"></i><span>Check-in</span></div>
+            <div class="nav-item"><i class="fa-solid fa-compass"></i><span>Discover</span></div>
+            <div class="nav-item" onclick="navTo('screen-qr-scan')"><i class="fa-solid fa-qrcode"></i><span>Check-in</span></div>
             <div class="nav-item"><i class="fa-regular fa-user"></i><span>Profile</span></div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-create-event">
+        <div class="header">
+            <i class="fa-solid fa-chevron-left back-btn" onclick="navTo('screen-home')"></i>
+            <span class="header-title">Create Event</span>
+            <div style="width: 20px;"></div>
+        </div>
+        
+        <div style="padding: 20px;">
+            <div class="event-card" style="margin: 0 0 20px 0; border: 2px dashed #ddd; background: #fafafa; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 120px; box-shadow: none;">
+                <i class="fa-regular fa-image" style="font-size: 2rem; color: #aaa; margin-bottom: 10px;"></i>
+                <span style="font-size: 0.85rem; color: #888;">Upload Event Banner</span>
+            </div>
+
+            <div class="input-group">
+                <label>Event Name</label>
+                <input type="text" placeholder="e.g. IT Career Fair 2024">
+            </div>
+            
+            <div class="input-group">
+                <label>Category</label>
+                <select>
+                    <option>Workshop</option>
+                    <option>Seminar</option>
+                    <option>Sports & Recreation</option>
+                    <option>Club Activity</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Date</label>
+                    <input type="date">
+                </div>
+                <div class="input-group">
+                    <label>Time</label>
+                    <input type="time">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Location</label>
+                <input type="text" placeholder="e.g. Block A, Room 204">
+            </div>
+
+            <div class="input-group">
+                <label>Event Description</label>
+                <textarea rows="3" placeholder="What is this event about?"></textarea>
+            </div>
+            
+            <div style="height: 60px;"></div> 
+        </div>
+
+        <div class="fixed-bottom-btn">
+            <button class="btn btn-primary" onclick="navTo('screen-generated-qr')">Create & Generate QR</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-generated-qr">
+        <div class="header" style="border: none; background: transparent;">
+            <i class="fa-solid fa-chevron-left back-btn" onclick="navTo('screen-home')"></i>
+            <span class="header-title">Event Dashboard</span>
+            <div style="width: 20px;"></div>
+        </div>
+        
+        <div class="qr-container" style="padding-top: 10px;">
+            <div style="background: #e8f5e9; color: #2e7d32; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 15px;">
+                <i class="fa-solid fa-check-circle"></i> Event Created Successfully!
+            </div>
+            
+            <h3 style="margin-bottom: 5px;">Registration QR Code</h3>
+            <p style="color: #666; font-size: 0.9rem;">Show this QR code to attendees so they can scan and register for your event.</p>
+            
+            <div class="qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://inti.edu.my/event/12345&bgcolor=ffffff&color=1c1c1e" alt="QR Code">
+            </div>
+            
+            <div style="font-size: 1.2rem; font-weight: bold; letter-spacing: 2px; color: #333; margin-bottom: 30px;">
+                #EVT-9921
+            </div>
+            
+            <button class="btn btn-primary" style="margin-bottom: 15px;"><i class="fa-solid fa-share-nodes"></i> Share Registration Link</button>
+            <button class="btn btn-outline" onclick="navTo('screen-home')">Back to Home</button>
         </div>
     </div>
 
@@ -351,34 +489,31 @@
 
             <h3 style="margin-top: 25px; font-size: 1.1rem;">About Event</h3>
             <p class="description">
-                Join us for an immersive workshop on Artificial Intelligence and its future impact. Learn from industry experts, participate in hands-on sessions, and network with peers. E-certificates will be provided to all attendees.
+                Join us for an immersive workshop on Artificial Intelligence and its future impact. Learn from industry experts, participate in hands-on sessions, and network with peers.
             </p>
+            <div style="height: 60px;"></div> 
         </div>
 
         <div class="fixed-bottom-btn">
-            <button class="btn btn-primary" onclick="navTo('screen-register')">Register Now</button>
+            <button class="btn btn-primary" onclick="navTo('screen-register-event')">Register Now</button>
         </div>
     </div>
 
-    <div class="screen" id="screen-register">
+    <div class="screen" id="screen-register-event">
         <div class="header">
             <i class="fa-solid fa-chevron-left back-btn" onclick="navTo('screen-details')"></i>
-            <span class="header-title">Registration</span>
+            <span class="header-title">Event Registration</span>
             <div style="width: 20px;"></div>
         </div>
         
         <div style="padding: 20px;">
             <div class="input-group">
                 <label>Full Name</label>
-                <input type="text" value="Alex Johnson">
+                <input type="text" value="Alex Johnson" readonly style="background: #f5f5f5;">
             </div>
             <div class="input-group">
                 <label>Student ID</label>
-                <input type="text" value="I20012345">
-            </div>
-            <div class="input-group">
-                <label>Email Address</label>
-                <input type="email" value="alex.j@student.inti.edu.my">
+                <input type="text" value="I20012345" readonly style="background: #f5f5f5;">
             </div>
             <div class="input-group">
                 <label>Dietary Requirements (Optional)</label>
@@ -391,7 +526,7 @@
         </div>
     </div>
 
-    <div class="screen" id="screen-qr">
+    <div class="screen" id="screen-qr-scan">
         <div class="header">
             <i class="fa-solid fa-chevron-left back-btn" onclick="navTo('screen-home')"></i>
             <span class="header-title">Event Check-in</span>
@@ -402,17 +537,17 @@
             <h3>Scan QR Code</h3>
             <p style="color: #666; font-size: 0.9rem; margin-top: 10px;">Align the event QR code within the frame to record your attendance automatically.</p>
             
-            <div class="qr-box">
+            <div class="qr-box qr-scan-box">
                 <i class="fa-solid fa-qrcode"></i>
             </div>
             
-            <button class="btn btn-primary" style="background: #333; margin-top: 20px;" onclick="navTo('screen-feedback')">Manual Entry / Provide Feedback</button>
+            <button class="btn btn-primary" style="background: #333; margin-top: 20px;" onclick="navTo('screen-feedback')">Simulate Successful Scan</button>
         </div>
 
         <div class="bottom-nav">
             <div class="nav-item" onclick="navTo('screen-home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
-            <div class="nav-item" onclick="navTo('screen-home')"><i class="fa-solid fa-compass"></i><span>Discover</span></div>
-            <div class="nav-item active" onclick="navTo('screen-qr')"><i class="fa-solid fa-qrcode"></i><span>Check-in</span></div>
+            <div class="nav-item"><i class="fa-solid fa-compass"></i><span>Discover</span></div>
+            <div class="nav-item active"><i class="fa-solid fa-qrcode"></i><span>Check-in</span></div>
             <div class="nav-item"><i class="fa-regular fa-user"></i><span>Profile</span></div>
         </div>
     </div>
@@ -432,20 +567,11 @@
                 <span style="font-size: 0.7rem; color: #aaa; margin-top: 5px; display: block;">2 hours ago</span>
             </div>
         </div>
-
-        <div class="notification-item">
-            <div class="notif-icon" style="background: #e3f2fd; color: #1976d2;"><i class="fa-solid fa-clock"></i></div>
-            <div class="notif-content">
-                <h4>Event Reminder</h4>
-                <p>Leadership in Business Seminar starts tomorrow at 9 AM.</p>
-                <span style="font-size: 0.7rem; color: #aaa; margin-top: 5px; display: block;">1 day ago</span>
-            </div>
-        </div>
     </div>
 
     <div class="screen" id="screen-feedback">
         <div class="header">
-            <i class="fa-solid fa-chevron-left back-btn" onclick="navTo('screen-qr')"></i>
+            <i class="fa-solid fa-chevron-left back-btn" onclick="navTo('screen-qr-scan')"></i>
             <span class="header-title">Event Feedback</span>
             <div style="width: 20px;"></div>
         </div>
@@ -498,7 +624,7 @@
 </div>
 
 <script>
-    // Simple routing logic to switch between screens
+    // Navigation routing logic
     function navTo(screenId) {
         // Hide all screens
         const screens = document.querySelectorAll('.screen');
@@ -507,13 +633,14 @@
         });
         
         // Show target screen
-        document.getElementById(screenId).classList.add('active');
+        const targetScreen = document.getElementById(screenId);
+        targetScreen.classList.add('active');
 
-        // Scroll to top of the new screen
-        document.getElementById(screenId).scrollTop = 0;
+        // Scroll to top
+        targetScreen.scrollTop = 0;
     }
 
-    // Interactive Star Rating Logic for Feedback Page
+    // Star Rating Logic
     const stars = document.querySelectorAll('.stars i');
     stars.forEach((star, index) => {
         star.addEventListener('click', () => {
